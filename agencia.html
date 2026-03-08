@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agencia de Branding | agenciasdebranding.com</title>
+    <meta name="description" content="Perfil de agencia de branding en México">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/pages.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div id="profile-content">
+        <!-- Profile Hero -->
+        <section class="profile-hero">
+            <div class="container">
+                <div class="profile-hero__inner">
+                    <img id="profile-logo" src="assets/placeholder-agency.svg" alt="" class="profile-hero__logo">
+                    <div class="profile-hero__info">
+                        <h1 class="profile-hero__name">
+                            <span id="profile-name">Cargando...</span>
+                            <span class="badge badge--gold hidden" id="profile-badge">Destacada</span>
+                        </h1>
+                        <p class="profile-hero__location" id="profile-location"></p>
+                        <div class="profile-hero__tags" id="profile-tags"></div>
+                        <div class="profile-hero__actions">
+                            <a href="#contacto" class="btn btn--primary">Contactar</a>
+                            <button class="btn btn--outline" id="claim-btn" onclick="document.getElementById('claim-modal').classList.add('active'); document.getElementById('claim-backdrop').classList.add('active');">Reclamar perfil</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Content -->
+        <div class="container">
+            <div class="profile-content">
+                <!-- Main Content -->
+                <div>
+                    <!-- About -->
+                    <div class="profile-section">
+                        <h2 class="profile-section__title">Acerca de</h2>
+                        <div id="profile-description" class="post-content" style="max-width: none; font-size: var(--text-base);">
+                            <div class="skeleton" style="height: 120px;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio -->
+                    <div class="profile-section">
+                        <h2 class="profile-section__title">Portafolio</h2>
+                        <div class="gallery" id="profile-gallery">
+                            <div class="skeleton" style="aspect-ratio: 4/3;"></div>
+                            <div class="skeleton" style="aspect-ratio: 4/3;"></div>
+                            <div class="skeleton" style="aspect-ratio: 4/3;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Reviews -->
+                    <div class="profile-section" id="contacto">
+                        <h2 class="profile-section__title">Reseñas</h2>
+                        <div id="reviews-list">
+                            <div class="skeleton" style="height: 80px; margin-bottom: var(--space-4);"></div>
+                        </div>
+
+                        <!-- Review Form -->
+                        <div style="margin-top: var(--space-8); padding-top: var(--space-6); border-top: var(--border);">
+                            <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-5);">Dejar una reseña</h3>
+                            <form onsubmit="submitReview(event)">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Tu nombre</label>
+                                        <input type="text" name="author_name" class="form-input" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Tu email</label>
+                                        <input type="email" name="author_email" class="form-input" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Calificación</label>
+                                    <select name="rating" class="form-select" required style="width: auto;">
+                                        <option value="5">5 estrellas</option>
+                                        <option value="4">4 estrellas</option>
+                                        <option value="3">3 estrellas</option>
+                                        <option value="2">2 estrellas</option>
+                                        <option value="1">1 estrella</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Comentario</label>
+                                    <textarea name="comment" class="form-input" rows="4" placeholder="Cuéntanos tu experiencia con esta agencia..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn--primary">Enviar reseña</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="profile-sidebar">
+                    <div class="profile-sidebar__card">
+                        <h3 style="font-size: var(--text-base); font-weight: var(--weight-semibold); margin-bottom: var(--space-4);">Información</h3>
+                        <div class="profile-sidebar__item">
+                            <span class="profile-sidebar__label">Presupuesto</span>
+                            <span id="info-budget">—</span>
+                        </div>
+                        <div class="profile-sidebar__item">
+                            <span class="profile-sidebar__label">Equipo</span>
+                            <span id="info-team">—</span>
+                        </div>
+                        <div class="profile-sidebar__item">
+                            <span class="profile-sidebar__label">Fundada</span>
+                            <span id="info-founded">—</span>
+                        </div>
+                        <div class="profile-sidebar__item">
+                            <span class="profile-sidebar__label">Web</span>
+                            <span id="info-website">—</span>
+                        </div>
+                        <div class="profile-sidebar__item">
+                            <span class="profile-sidebar__label">Email</span>
+                            <span id="info-email">—</span>
+                        </div>
+                        <div class="profile-sidebar__item">
+                            <span class="profile-sidebar__label">Teléfono</span>
+                            <span id="info-phone">—</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-sidebar__card">
+                        <h3 style="font-size: var(--text-base); font-weight: var(--weight-semibold); margin-bottom: var(--space-4);">Redes sociales</h3>
+                        <div id="profile-social" style="display: flex; flex-direction: column; gap: var(--space-2);">
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <!-- Claim Modal -->
+    <div class="modal-backdrop" id="claim-backdrop" onclick="this.classList.remove('active'); document.getElementById('claim-modal').classList.remove('active');"></div>
+    <div class="modal" id="claim-modal">
+        <div class="modal__header">
+            <h3 class="modal__title">Reclamar este perfil</h3>
+            <button class="modal__close" onclick="document.getElementById('claim-modal').classList.remove('active'); document.getElementById('claim-backdrop').classList.remove('active');">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+        </div>
+        <p style="font-size: var(--text-sm); color: var(--color-gray-600); margin-bottom: var(--space-6);">
+            Si eres el dueño de esta agencia, puedes reclamar este perfil para administrarlo. Necesitarás verificar tu identidad.
+        </p>
+        <form id="claim-form" onsubmit="submitClaim(event)">
+            <div class="form-group">
+                <label class="form-label">Mensaje</label>
+                <textarea name="message" class="form-input" rows="3" placeholder="Explica por qué reclamas este perfil..." required></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Documento de verificación</label>
+                <div class="image-upload" onclick="this.querySelector('input').click()">
+                    <input type="file" name="proof" accept=".pdf,.jpg,.png" hidden>
+                    <div class="image-upload__icon">&#128196;</div>
+                    <div class="image-upload__text">Sube un documento que pruebe que eres dueño de esta agencia (PDF, JPG o PNG)</div>
+                </div>
+            </div>
+            <div class="form-actions" style="justify-content: flex-start;">
+                <button type="submit" class="btn btn--primary">Enviar solicitud</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="js/supabase-config.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/agencia.js"></script>
+    <script>
+        // Claim submission
+        async function submitClaim(e) {
+            e.preventDefault();
+            // Check if logged in
+            if (typeof window.supabaseClient !== 'undefined') {
+                const { data: { session } } = await window.supabaseClient.auth.getSession();
+                if (!session) {
+                    Toast.error('Debes iniciar sesión para reclamar un perfil.');
+                    setTimeout(() => window.location.href = 'login.html', 1500);
+                    return;
+                }
+            } else {
+                Toast.error('Debes iniciar sesión para reclamar un perfil.');
+                setTimeout(() => window.location.href = 'login.html', 1500);
+                return;
+            }
+
+            Toast.success('Solicitud enviada. Te notificaremos cuando sea revisada.');
+            document.getElementById('claim-modal').classList.remove('active');
+            document.getElementById('claim-backdrop').classList.remove('active');
+        }
+
+        // File upload preview
+        document.querySelector('.image-upload input[type="file"]')?.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const text = this.closest('.image-upload').querySelector('.image-upload__text');
+                text.textContent = file.name;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Directorio de Agencias de Branding en México | agenciasdebranding.com</title>
+    <meta name="description" content="Explora el directorio completo de agencias de branding en México. Filtra por ubicación, especialidad y presupuesto para encontrar la agencia ideal.">
+
+    <meta property="og:title" content="Directorio de Agencias de Branding en México">
+    <meta property="og:description" content="Explora el directorio completo de agencias de branding en México.">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://agenciasdebranding.com/directorio.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/pages.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Directory Header -->
+    <section class="directory-header">
+        <div class="container">
+            <h1 class="directory-header__title">Directorio de agencias</h1>
+            <p class="directory-header__count" id="agencies-count">Cargando agencias...</p>
+        </div>
+    </section>
+
+    <!-- Directory Content -->
+    <section class="section--sm">
+        <div class="container">
+            <div class="directory-layout">
+                <!-- Sidebar Filters -->
+                <aside class="directory-sidebar">
+                    <div class="filters">
+                        <div class="filters__title">
+                            Filtros
+                            <button class="filters__clear" id="clear-filters">Limpiar</button>
+                        </div>
+
+                        <!-- Search -->
+                        <div class="filters__group">
+                            <div class="search-box">
+                                <span class="search-box__icon">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                </span>
+                                <input type="text" class="search-box__input" id="dir-search" placeholder="Buscar agencia...">
+                            </div>
+                        </div>
+
+                        <!-- State Filter -->
+                        <div class="filters__group">
+                            <h4 class="filters__group-title">Estado</h4>
+                            <div id="filter-states" style="max-height: 200px; overflow-y: auto;">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Specialty Filter -->
+                        <div class="filters__group">
+                            <h4 class="filters__group-title">Especialidad</h4>
+                            <div id="filter-specialties">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Budget Filter -->
+                        <div class="filters__group">
+                            <h4 class="filters__group-title">Presupuesto</h4>
+                            <div id="filter-budget">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Agency Grid -->
+                <div>
+                    <div class="directory-toolbar">
+                        <div></div>
+                        <div class="directory-sort">
+                            <span>Ordenar por:</span>
+                            <select class="form-select" id="dir-sort" style="width: auto; padding: var(--space-2) var(--space-8) var(--space-2) var(--space-3); font-size: var(--text-xs);">
+                                <option value="relevance">Relevancia</option>
+                                <option value="name">Nombre A-Z</option>
+                                <option value="recent">Más recientes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid--agencies" id="agencies-grid">
+                        <!-- Loaded by JS -->
+                    </div>
+
+                    <div id="pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/supabase-config.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/directorio.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — Nueva Agencia | agenciasdebranding.com</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <a href="../index.html" class="admin-sidebar__logo">agenciasde<span>branding</span></a>
+            <div class="admin-sidebar__section">
+                <div class="admin-sidebar__label">General</div>
+                <a href="index.html" class="admin-sidebar__link">Dashboard</a>
+            </div>
+            <div class="admin-sidebar__section">
+                <div class="admin-sidebar__label">Contenido</div>
+                <a href="agencias.html" class="admin-sidebar__link active">Agencias</a>
+                <a href="blog.html" class="admin-sidebar__link">Blog</a>
+            </div>
+            <div class="admin-sidebar__section">
+                <div class="admin-sidebar__label">Gestión</div>
+                <a href="claims.html" class="admin-sidebar__link">Claims</a>
+                <a href="paquetes.html" class="admin-sidebar__link">Paquetes</a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1 class="admin-header__title" id="form-title">Nueva agencia</h1>
+                <a href="agencias.html" class="btn btn--ghost btn--sm">&larr; Volver</a>
+            </div>
+
+            <form class="admin-form-card" id="agency-form" onsubmit="saveAgency(event)">
+                <h2 class="admin-form-card__title">Información básica</h2>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Nombre de la agencia *</label>
+                        <input type="text" name="name" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Slug (URL)</label>
+                        <input type="text" name="slug" class="form-input" placeholder="auto-generado">
+                        <span class="form-hint">Se genera automáticamente del nombre</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Descripción corta</label>
+                    <input type="text" name="short_description" class="form-input" maxlength="160" placeholder="Máximo 160 caracteres para las cards">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Descripción completa (HTML)</label>
+                    <textarea name="description" class="form-input" rows="6" placeholder="Puedes usar HTML básico: <p>, <h2>, <strong>..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Logo</label>
+                    <div class="image-upload" onclick="this.querySelector('input').click()">
+                        <input type="file" name="logo" accept="image/*" hidden>
+                        <div class="image-upload__icon">&#128247;</div>
+                        <div class="image-upload__text">Click para subir logo (JPG, PNG, SVG)</div>
+                        <img class="image-upload__preview hidden" id="logo-preview" alt="">
+                    </div>
+                </div>
+
+                <h2 class="admin-form-card__title" style="margin-top: var(--space-8);">Ubicación</h2>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Estado</label>
+                        <select name="state" class="form-select" id="form-state">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Ciudad</label>
+                        <input type="text" name="city" class="form-input">
+                    </div>
+                </div>
+
+                <h2 class="admin-form-card__title" style="margin-top: var(--space-8);">Detalles</h2>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Rango de presupuesto</label>
+                        <select name="budget_range" class="form-select">
+                            <option value="">Seleccionar</option>
+                            <option value="bajo">Menos de $50,000 MXN</option>
+                            <option value="medio">$50,000 - $200,000 MXN</option>
+                            <option value="alto">$200,000 - $500,000 MXN</option>
+                            <option value="premium">Más de $500,000 MXN</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tamaño del equipo</label>
+                        <select name="team_size" class="form-select">
+                            <option value="">Seleccionar</option>
+                            <option value="1-5">1-5 personas</option>
+                            <option value="6-15">6-15 personas</option>
+                            <option value="16-50">16-50 personas</option>
+                            <option value="50+">50+ personas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Año de fundación</label>
+                        <input type="number" name="founded_year" class="form-input" min="1900" max="2026">
+                    </div>
+                    <div></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Especialidades</label>
+                    <div id="form-specialties" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-2);">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <h2 class="admin-form-card__title" style="margin-top: var(--space-8);">Contacto</h2>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Sitio web</label>
+                        <input type="url" name="website" class="form-input" placeholder="https://...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email" class="form-input">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Teléfono</label>
+                        <input type="tel" name="phone" class="form-input">
+                    </div>
+                    <div></div>
+                </div>
+
+                <h2 class="admin-form-card__title" style="margin-top: var(--space-8);">Redes sociales</h2>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Instagram (usuario)</label>
+                        <input type="text" name="instagram" class="form-input" placeholder="@usuario">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">LinkedIn (slug)</label>
+                        <input type="text" name="linkedin" class="form-input" placeholder="nombre-empresa">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Behance (usuario)</label>
+                    <input type="text" name="behance" class="form-input" placeholder="usuario">
+                </div>
+
+                <h2 class="admin-form-card__title" style="margin-top: var(--space-8);">Promoción</h2>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-checkbox">
+                            <input type="checkbox" name="is_featured"> Agencia destacada
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tier</label>
+                        <select name="featured_tier" class="form-select">
+                            <option value="">Ninguno</option>
+                            <option value="basico">Básico</option>
+                            <option value="premium">Premium</option>
+                            <option value="elite">Elite</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="agencias.html" class="btn btn--ghost">Cancelar</a>
+                    <button type="submit" class="btn btn--primary">Guardar agencia</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin/agencias.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', initAgencyForm);
+
+        // Logo preview
+        document.querySelector('[name="logo"]')?.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const preview = document.getElementById('logo-preview');
+                    preview.src = e.target.result;
+                    preview.classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+                this.closest('.image-upload').querySelector('.image-upload__text').textContent = file.name;
+            }
+        });
+    </script>
+</body>
+</html>

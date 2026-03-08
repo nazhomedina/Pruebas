@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog sobre Branding en México | agenciasdebranding.com</title>
+    <meta name="description" content="Artículos, guías y tendencias sobre branding, diseño de marca y packaging en México. Recursos para construir marcas memorables.">
+
+    <meta property="og:title" content="Blog sobre Branding en México">
+    <meta property="og:description" content="Artículos, guías y tendencias sobre branding y diseño de marca en México.">
+    <link rel="canonical" href="https://agenciasdebranding.com/blog.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/pages.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <section class="blog-header">
+        <div class="container">
+            <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-3);">Blog</h1>
+            <p style="color: var(--color-gray-500); max-width: 500px; margin: 0 auto;">Recursos, tendencias y consejos sobre branding en México</p>
+
+            <div id="blog-categories" style="display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; margin-top: var(--space-8);">
+                <!-- Categories loaded by JS -->
+            </div>
+        </div>
+    </section>
+
+    <section class="section--sm">
+        <div class="container">
+            <div class="grid grid--blog" id="blog-grid">
+                <!-- Posts loaded by JS -->
+            </div>
+            <div id="blog-pagination"></div>
+        </div>
+    </section>
+
+    <script src="js/supabase-config.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/blog.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', initBlogListing);
+    </script>
+</body>
+</html>

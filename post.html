@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | agenciasdebranding.com</title>
+    <meta name="description" content="">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/pages.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div id="post-content-area">
+        <!-- Post Header -->
+        <section class="post-header">
+            <span class="post-header__category" id="post-category"></span>
+            <h1 class="post-header__title" id="post-title">Cargando...</h1>
+            <div class="post-header__meta">
+                <span id="post-date"></span>
+            </div>
+        </section>
+
+        <!-- Featured Image -->
+        <div class="post-featured-image hidden">
+            <img id="post-image" src="" alt="">
+        </div>
+
+        <!-- Post Body -->
+        <article class="post-content" id="post-body">
+            <div class="skeleton" style="height: 200px;"></div>
+        </article>
+
+        <!-- Related Posts -->
+        <section class="section">
+            <div class="container">
+                <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-8);">Artículos relacionados</h2>
+                <div class="grid grid--blog" id="related-posts">
+                    <!-- Loaded by JS -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/supabase-config.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/blog.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', initSinglePost);
+    </script>
+</body>
+</html>

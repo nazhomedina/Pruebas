@@ -3,303 +3,347 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sitio web personal - Portafolio profesional">
-    <title>Mi Portafolio Personal</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Agencias de Branding en México — Directorio | agenciasdebranding.com</title>
+    <meta name="description" content="Encuentra las mejores agencias de branding en México. Directorio completo con filtros por ciudad, especialidad y presupuesto. Compara y elige la agencia perfecta para tu proyecto.">
+    <meta name="keywords" content="agencias de branding, branding México, diseño de marca, identidad corporativa, packaging, naming">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Directorio de Agencias de Branding en México">
+    <meta property="og:description" content="Encuentra las mejores agencias de branding en México. Compara por especialidad, ubicación y presupuesto.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://agenciasdebranding.com">
+    <meta property="og:locale" content="es_MX">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://agenciasdebranding.com">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/pages.css">
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Agencias de Branding en México",
+        "url": "https://agenciasdebranding.com",
+        "description": "Directorio de agencias de branding en México",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://agenciasdebranding.com/directorio.html?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="container">
-            <div class="nav-brand">
-                <a href="#home">Mi Portafolio</a>
-            </div>
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="#home" class="nav-link">Inicio</a></li>
-                <li><a href="#about" class="nav-link">Sobre Mí</a></li>
-                <li><a href="#skills" class="nav-link">Habilidades</a></li>
-                <li><a href="#projects" class="nav-link">Proyectos</a></li>
-                <li><a href="#contact" class="nav-link">Contacto</a></li>
-            </ul>
-            <div class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
-
     <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">Hola, soy <span class="highlight">Tu Nombre</span></h1>
-            <p class="hero-subtitle">Desarrollador Web Full Stack</p>
-            <p class="hero-description">Apasionado por crear experiencias digitales increíbles</p>
-            <div class="hero-buttons">
-                <a href="#projects" class="btn btn-primary">Ver Proyectos</a>
-                <a href="#contact" class="btn btn-secondary">Contáctame</a>
-            </div>
-            <div class="social-links">
-                <a href="https://github.com" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                <a href="https://twitter.com" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                <a href="mailto:tu@email.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-            </div>
-        </div>
-        <div class="hero-scroll">
-            <a href="#about"><i class="fas fa-chevron-down"></i></a>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
+    <section class="hero">
         <div class="container">
-            <h2 class="section-title">Sobre Mí</h2>
-            <div class="about-content">
-                <div class="about-image">
-                    <div class="image-placeholder">
-                        <i class="fas fa-user"></i>
-                    </div>
+            <h1 class="hero__title fade-in">
+                Encuentra la agencia de<br><span>branding</span> perfecta
+            </h1>
+            <p class="hero__subtitle fade-in">
+                El directorio más completo de agencias de branding en México.
+                Compara por especialidad, ubicación y presupuesto.
+            </p>
+
+            <form class="hero-search fade-in" id="hero-search" action="directorio.html">
+                <input
+                    type="text"
+                    name="q"
+                    class="hero-search__input"
+                    placeholder="Buscar por nombre o servicio..."
+                    autocomplete="off"
+                >
+                <select name="state" class="hero-search__select">
+                    <option value="">Toda la república</option>
+                    <option value="Ciudad de México">Ciudad de México</option>
+                    <option value="Jalisco">Jalisco</option>
+                    <option value="Nuevo León">Nuevo León</option>
+                    <option value="Puebla">Puebla</option>
+                    <option value="Querétaro">Querétaro</option>
+                </select>
+                <button type="submit" class="hero-search__btn">Buscar</button>
+            </form>
+
+            <div class="hero__stats fade-in" id="hero-stats">
+                <div class="hero__stat">
+                    <div class="hero__stat-number" id="stat-agencies">0</div>
+                    <div class="hero__stat-label">Agencias registradas</div>
                 </div>
-                <div class="about-text">
-                    <h3>¡Hola! Me llamo <span class="highlight">Tu Nombre</span></h3>
-                    <p>Soy un desarrollador web apasionado con experiencia en crear aplicaciones web modernas y responsivas. Me encanta aprender nuevas tecnologías y enfrentar desafíos creativos.</p>
-                    <p>Con experiencia en desarrollo frontend y backend, me especializo en construir soluciones digitales que combinan funcionalidad con diseño atractivo.</p>
-                    <div class="about-info">
-                        <div class="info-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>Tu Ciudad, País</span>
-                        </div>
-                        <div class="info-item">
-                            <i class="fas fa-graduation-cap"></i>
-                            <span>Tu Educación</span>
-                        </div>
-                        <div class="info-item">
-                            <i class="fas fa-briefcase"></i>
-                            <span>Disponible para trabajar</span>
-                        </div>
-                    </div>
-                    <a href="#contact" class="btn btn-primary">Descarga CV</a>
+                <div class="hero__stat">
+                    <div class="hero__stat-number" id="stat-cities">0</div>
+                    <div class="hero__stat-label">Ciudades</div>
+                </div>
+                <div class="hero__stat">
+                    <div class="hero__stat-number" id="stat-specialties">10+</div>
+                    <div class="hero__stat-label">Especialidades</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
+    <!-- Featured Agencies -->
+    <section class="section" id="featured-section">
         <div class="container">
-            <h2 class="section-title">Habilidades</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fab fa-html5"></i>
-                    </div>
-                    <h3>HTML5</h3>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 90%"></div>
-                    </div>
+            <div class="section-header fade-in">
+                <div>
+                    <h2 class="section-header__title">Agencias destacadas</h2>
+                    <p class="section-header__subtitle">Las mejores agencias de branding seleccionadas para ti</p>
                 </div>
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fab fa-css3-alt"></i>
-                    </div>
-                    <h3>CSS3</h3>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 85%"></div>
-                    </div>
+                <a href="directorio.html" class="section-header__link">
+                    Ver todas <span>&rarr;</span>
+                </a>
+            </div>
+            <div class="grid grid--agencies fade-in" id="featured-agencies">
+                <!-- Loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section section--sm" style="background: var(--color-gray-100);">
+        <div class="container">
+            <div class="text-center fade-in" style="margin-bottom: var(--space-12);">
+                <h2 style="font-size: var(--text-3xl); margin-bottom: var(--space-3);">¿Cómo funciona?</h2>
+                <p style="color: var(--color-gray-500); max-width: 500px; margin: 0 auto;">Encontrar la agencia perfecta para tu marca es sencillo</p>
+            </div>
+            <div class="steps fade-in">
+                <div class="step">
+                    <div class="step__number">1</div>
+                    <h3 class="step__title">Explora</h3>
+                    <p class="step__text">Navega por nuestro directorio y filtra agencias por ubicación, especialidad o presupuesto.</p>
                 </div>
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fab fa-js"></i>
-                    </div>
-                    <h3>JavaScript</h3>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 80%"></div>
-                    </div>
+                <div class="step">
+                    <div class="step__number">2</div>
+                    <h3 class="step__title">Compara</h3>
+                    <p class="step__text">Revisa portafolios, reseñas y servicios para encontrar la mejor opción para tu proyecto.</p>
                 </div>
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fab fa-react"></i>
-                    </div>
-                    <h3>React</h3>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 75%"></div>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fab fa-node"></i>
-                    </div>
-                    <h3>Node.js</h3>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 70%"></div>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fas fa-database"></i>
-                    </div>
-                    <h3>Bases de Datos</h3>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 75%"></div>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fab fa-git-alt"></i>
-                    </div>
-                    <h3>Git</h3>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 85%"></div>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fas fa-mobile-alt"></i>
-                    </div>
-                    <h3>Diseño Responsive</h3>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 90%"></div>
-                    </div>
+                <div class="step">
+                    <div class="step__number">3</div>
+                    <h3 class="step__title">Contacta</h3>
+                    <p class="step__text">Comunícate directamente con la agencia elegida y comienza a construir tu marca.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
+    <!-- Latest Blog Posts -->
+    <section class="section" id="blog-section">
         <div class="container">
-            <h2 class="section-title">Proyectos Destacados</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="image-placeholder">
-                            <i class="fas fa-laptop-code"></i>
-                        </div>
-                        <div class="project-overlay">
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Proyecto 1</h3>
-                        <p>Aplicación web moderna construida con React y Node.js. Incluye autenticación de usuarios y dashboard interactivo.</p>
-                        <div class="project-tags">
-                            <span class="tag">React</span>
-                            <span class="tag">Node.js</span>
-                            <span class="tag">MongoDB</span>
-                        </div>
-                    </div>
+            <div class="section-header fade-in">
+                <div>
+                    <h2 class="section-header__title">Desde el blog</h2>
+                    <p class="section-header__subtitle">Recursos, tendencias y consejos sobre branding en México</p>
                 </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="image-placeholder">
-                            <i class="fas fa-shopping-cart"></i>
-                        </div>
-                        <div class="project-overlay">
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Proyecto 2</h3>
-                        <p>E-commerce completo con carrito de compras, pasarela de pago y panel de administración.</p>
-                        <div class="project-tags">
-                            <span class="tag">Vue.js</span>
-                            <span class="tag">Express</span>
-                            <span class="tag">Stripe</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="image-placeholder">
-                            <i class="fas fa-chart-line"></i>
-                        </div>
-                        <div class="project-overlay">
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Proyecto 3</h3>
-                        <p>Dashboard de análisis de datos con visualizaciones interactivas y reportes en tiempo real.</p>
-                        <div class="project-tags">
-                            <span class="tag">Angular</span>
-                            <span class="tag">D3.js</span>
-                            <span class="tag">Firebase</span>
-                        </div>
-                    </div>
-                </div>
+                <a href="blog.html" class="section-header__link">
+                    Todos los artículos <span>&rarr;</span>
+                </a>
+            </div>
+            <div class="grid grid--blog fade-in" id="latest-posts">
+                <!-- Loaded dynamically -->
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
+    <!-- CTA Section -->
+    <section class="section">
         <div class="container">
-            <h2 class="section-title">Contacto</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>¡Hablemos!</h3>
-                    <p>Estoy disponible para nuevos proyectos y oportunidades. No dudes en contactarme.</p>
-                    <div class="contact-details">
-                        <div class="contact-item">
-                            <i class="fas fa-envelope"></i>
-                            <div>
-                                <h4>Email</h4>
-                                <p>tu@email.com</p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-phone"></i>
-                            <div>
-                                <h4>Teléfono</h4>
-                                <p>+34 123 456 789</p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div>
-                                <h4>Ubicación</h4>
-                                <p>Tu Ciudad, País</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="social-links-contact">
-                        <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
-                        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
-                    </div>
-                </div>
-                <form class="contact-form" id="contact-form">
-                    <div class="form-group">
-                        <input type="text" name="name" placeholder="Tu Nombre" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" name="email" placeholder="Tu Email" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="text" name="subject" placeholder="Asunto" required>
-                    </div>
-                    <div class="form-group">
-                        <textarea name="message" rows="5" placeholder="Tu Mensaje" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
-                </form>
+            <div class="cta fade-in">
+                <h2 class="cta__title">¿Tienes una agencia de branding?</h2>
+                <p class="cta__text">Registra tu agencia en nuestro directorio y llega a miles de empresas buscando servicios de branding en México.</p>
+                <a href="login.html" class="btn btn--accent btn--lg">Registrar mi agencia</a>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 Tu Nombre. Todos los derechos reservados.</p>
-            <p>Hecho con <i class="fas fa-heart"></i> y código</p>
-        </div>
-    </footer>
+    <!-- Scripts -->
+    <script src="js/supabase-config.js"></script>
+    <script src="js/components.js"></script>
+    <script>
+        // Load featured agencies
+        async function loadFeaturedAgencies() {
+            const container = document.getElementById('featured-agencies');
 
-    <script src="script.js"></script>
+            try {
+                if (typeof window.supabaseClient === 'undefined') {
+                    renderDemoAgencies(container);
+                    return;
+                }
+
+                const { data, error } = await window.supabaseClient
+                    .from('agencies')
+                    .select('*')
+                    .eq('status', 'active')
+                    .eq('is_featured', true)
+                    .order('featured_tier', { ascending: false })
+                    .limit(6);
+
+                if (error || !data || data.length === 0) {
+                    renderDemoAgencies(container);
+                    return;
+                }
+
+                container.innerHTML = data.map(agency => renderAgencyCard(agency)).join('');
+            } catch (e) {
+                renderDemoAgencies(container);
+            }
+        }
+
+        function renderAgencyCard(agency) {
+            const badgeHTML = agency.is_featured
+                ? `<span class="agency-card__badge">${agency.featured_tier || 'Destacada'}</span>`
+                : '';
+
+            const tagsHTML = (agency.specialties || []).slice(0, 3)
+                .map(s => `<span class="tag">${s}</span>`).join('');
+
+            return `
+                <a href="agencia.html?slug=${agency.slug}" class="agency-card ${agency.is_featured ? 'agency-card--featured' : ''}">
+                    ${badgeHTML}
+                    <img src="${agency.logo_url || 'assets/placeholder-agency.svg'}" alt="${agency.name}" class="agency-card__logo" loading="lazy">
+                    <div class="agency-card__body">
+                        <h3 class="agency-card__name">${agency.name}</h3>
+                        <p class="agency-card__location">${agency.city || ''}, ${agency.state || ''}</p>
+                        <p class="agency-card__description">${agency.short_description || ''}</p>
+                        <div class="agency-card__tags">${tagsHTML}</div>
+                    </div>
+                </a>
+            `;
+        }
+
+        function renderDemoAgencies(container) {
+            const demos = [
+                { name: 'Studio Marca', city: 'Ciudad de México', state: 'CDMX', specialties: ['Branding', 'Packaging'], short_description: 'Estudio creativo especializado en construcción de marcas con identidad única y memorable para empresas mexicanas.', is_featured: true, featured_tier: 'Premium', slug: 'studio-marca' },
+                { name: 'Creativa MX', city: 'Guadalajara', state: 'Jalisco', specialties: ['Diseño digital', 'Naming'], short_description: 'Agencia boutique de branding digital que transforma ideas en experiencias de marca excepcionales.', is_featured: true, featured_tier: 'Elite', slug: 'creativa-mx' },
+                { name: 'BrandLab', city: 'Monterrey', state: 'Nuevo León', specialties: ['Estrategia de marca', 'Identidad corporativa'], short_description: 'Laboratorio de marcas que combina estrategia y diseño para crear identidades corporativas poderosas.', is_featured: false, slug: 'brandlab' },
+                { name: 'Pixel & Co', city: 'Puebla', state: 'Puebla', specialties: ['Branding', 'Diseño editorial'], short_description: 'Diseño editorial y branding con enfoque artístico y contemporáneo para marcas con visión.', is_featured: false, slug: 'pixel-and-co' },
+                { name: 'Nómada Brand', city: 'Querétaro', state: 'Querétaro', specialties: ['Packaging', 'Ilustración'], short_description: 'Especialistas en packaging artesanal e ilustración para marcas de consumo mexicanas.', is_featured: true, featured_tier: 'Básico', slug: 'nomada-brand' },
+                { name: 'Fusión Creativa', city: 'Ciudad de México', state: 'CDMX', specialties: ['Motion graphics', 'Diseño digital'], short_description: 'Agencia creativa multidisciplinaria enfocada en motion graphics y experiencias digitales innovadoras.', is_featured: false, slug: 'fusion-creativa' },
+            ];
+            container.innerHTML = demos.map(a => renderAgencyCard(a)).join('');
+        }
+
+        // Load latest blog posts
+        async function loadLatestPosts() {
+            const container = document.getElementById('latest-posts');
+
+            try {
+                if (typeof window.supabaseClient === 'undefined') {
+                    renderDemoPosts(container);
+                    return;
+                }
+
+                const { data, error } = await window.supabaseClient
+                    .from('blog_posts')
+                    .select('*, categories(name)')
+                    .eq('status', 'published')
+                    .order('published_at', { ascending: false })
+                    .limit(3);
+
+                if (error || !data || data.length === 0) {
+                    renderDemoPosts(container);
+                    return;
+                }
+
+                container.innerHTML = data.map(post => renderBlogCard(post)).join('');
+            } catch (e) {
+                renderDemoPosts(container);
+            }
+        }
+
+        function renderBlogCard(post) {
+            const category = post.categories ? post.categories.name : (post.category || 'Branding');
+            const date = typeof formatDate === 'function' && post.published_at ? formatDate(post.published_at) : (post.date || '');
+
+            return `
+                <a href="post.html?slug=${post.slug}" class="blog-card">
+                    <img src="${post.featured_image_url || post.image || 'assets/placeholder-agency.svg'}" alt="${post.title}" class="blog-card__image" loading="lazy">
+                    <div class="blog-card__body">
+                        <span class="blog-card__category">${category}</span>
+                        <h3 class="blog-card__title">${post.title}</h3>
+                        <p class="blog-card__excerpt">${post.excerpt || ''}</p>
+                        <span class="blog-card__date">${date}</span>
+                    </div>
+                </a>
+            `;
+        }
+
+        function renderDemoPosts(container) {
+            const posts = [
+                { title: '10 tendencias de branding para 2026 en México', slug: 'tendencias-branding-2026', category: 'Tendencias', excerpt: 'Descubre las tendencias de branding que están transformando la forma en que las marcas mexicanas se comunican con sus audiencias.', date: '8 de marzo, 2026' },
+                { title: 'Cómo elegir la agencia de branding correcta', slug: 'como-elegir-agencia-branding', category: 'Guías', excerpt: 'Una guía completa para evaluar y seleccionar la agencia de branding que mejor se adapte a las necesidades de tu empresa.', date: '5 de marzo, 2026' },
+                { title: 'El poder del packaging en el punto de venta', slug: 'poder-packaging-punto-venta', category: 'Packaging', excerpt: 'Análisis de cómo un buen diseño de packaging puede incrementar significativamente las ventas de tu producto.', date: '1 de marzo, 2026' },
+            ];
+            container.innerHTML = posts.map(p => renderBlogCard(p)).join('');
+        }
+
+        // Load stats
+        async function loadStats() {
+            try {
+                if (typeof window.supabaseClient === 'undefined') {
+                    animateCounter('stat-agencies', 247);
+                    animateCounter('stat-cities', 32);
+                    return;
+                }
+
+                const { count: agencyCount } = await window.supabaseClient
+                    .from('agencies')
+                    .select('*', { count: 'exact', head: true })
+                    .eq('status', 'active');
+
+                const { data: cities } = await window.supabaseClient
+                    .from('agencies')
+                    .select('city')
+                    .eq('status', 'active');
+
+                const uniqueCities = new Set(cities?.map(c => c.city).filter(Boolean));
+
+                animateCounter('stat-agencies', agencyCount || 0);
+                animateCounter('stat-cities', uniqueCities.size || 0);
+            } catch (e) {
+                animateCounter('stat-agencies', 247);
+                animateCounter('stat-cities', 32);
+            }
+        }
+
+        function animateCounter(id, target) {
+            const el = document.getElementById(id);
+            if (!el) return;
+
+            const duration = 1500;
+            const start = performance.now();
+
+            function update(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = Math.floor(eased * target);
+                if (progress < 1) requestAnimationFrame(update);
+                else el.textContent = target;
+            }
+
+            requestAnimationFrame(update);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadFeaturedAgencies();
+            loadLatestPosts();
+            loadStats();
+        });
+    </script>
 </body>
 </html>
