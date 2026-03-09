@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — Editor de Blog | agenciasdebranding.com</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <!-- Quill.js -->
+    <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+    <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <a href="../index.html" class="admin-sidebar__logo">agenciasde<span>branding</span></a>
+            <div class="admin-sidebar__section">
+                <div class="admin-sidebar__label">General</div>
+                <a href="index.html" class="admin-sidebar__link">Dashboard</a>
+            </div>
+            <div class="admin-sidebar__section">
+                <div class="admin-sidebar__label">Contenido</div>
+                <a href="agencias.html" class="admin-sidebar__link">Agencias</a>
+                <a href="blog.html" class="admin-sidebar__link active">Blog</a>
+            </div>
+            <div class="admin-sidebar__section">
+                <div class="admin-sidebar__label">Gestión</div>
+                <a href="claims.html" class="admin-sidebar__link">Claims</a>
+                <a href="paquetes.html" class="admin-sidebar__link">Paquetes</a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1 class="admin-header__title" id="editor-title">Nuevo artículo</h1>
+                <a href="blog.html" class="btn btn--ghost btn--sm">&larr; Volver</a>
+            </div>
+
+            <form class="admin-form-card" id="blog-post-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Título *</label>
+                        <input type="text" name="title" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Slug</label>
+                        <input type="text" name="slug" class="form-input" placeholder="auto-generado">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Excerpt (resumen para SEO)</label>
+                    <textarea name="excerpt" class="form-input" rows="2" maxlength="300" placeholder="Resumen breve del artículo (máx. 300 caracteres)"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Categoría</label>
+                        <select class="form-select" id="post-category"></select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tags (separados por coma)</label>
+                        <input type="text" name="tags" class="form-input" placeholder="branding, diseño, tendencias">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Imagen destacada</label>
+                    <div class="image-upload" onclick="this.querySelector('input').click()">
+                        <input type="file" name="featured_image" accept="image/*" hidden>
+                        <div class="image-upload__icon">&#128247;</div>
+                        <div class="image-upload__text">Click para subir imagen destacada</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Contenido</label>
+                    <div class="editor-wrapper">
+                        <div id="editor" style="min-height: 400px;"></div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="blog.html" class="btn btn--ghost">Cancelar</a>
+                    <button type="button" class="btn btn--outline" onclick="saveBlogPost(event, 'draft')">Guardar borrador</button>
+                    <button type="button" class="btn btn--primary" onclick="saveBlogPost(event, 'published')">Publicar</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin/blog-editor.js"></script>
+    <script>
+        // Featured image preview
+        document.querySelector('[name="featured_image"]')?.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                this.closest('.image-upload').querySelector('.image-upload__text').textContent = file.name;
+            }
+        });
+    </script>
+</body>
+</html>

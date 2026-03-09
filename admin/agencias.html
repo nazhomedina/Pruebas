@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — Agencias | agenciasdebranding.com</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <a href="../index.html" class="admin-sidebar__logo">agenciasde<span>branding</span></a>
+            <div class="admin-sidebar__section">
+                <div class="admin-sidebar__label">General</div>
+                <a href="index.html" class="admin-sidebar__link">Dashboard</a>
+            </div>
+            <div class="admin-sidebar__section">
+                <div class="admin-sidebar__label">Contenido</div>
+                <a href="agencias.html" class="admin-sidebar__link active">Agencias</a>
+                <a href="blog.html" class="admin-sidebar__link">Blog</a>
+            </div>
+            <div class="admin-sidebar__section">
+                <div class="admin-sidebar__label">Gestión</div>
+                <a href="claims.html" class="admin-sidebar__link">Claims</a>
+                <a href="paquetes.html" class="admin-sidebar__link">Paquetes</a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1 class="admin-header__title">Agencias</h1>
+                <div class="admin-header__actions">
+                    <a href="agencia-form.html" class="btn btn--primary btn--sm">+ Nueva agencia</a>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Ubicación</th>
+                            <th>Especialidades</th>
+                            <th>Estado</th>
+                            <th>Featured</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="agencies-table-body">
+                        <tr><td colspan="6"><div class="skeleton" style="height: 200px;"></div></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin/agencias.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', initAdminAgencies);</script>
+</body>
+</html>

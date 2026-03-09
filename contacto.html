@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | agenciasdebranding.com</title>
+    <meta name="description" content="¿Tienes preguntas sobre nuestro directorio de agencias de branding? Contáctanos.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/pages.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <section class="section" style="padding-top: var(--space-32);">
+        <div class="container container--narrow">
+            <div class="text-center" style="margin-bottom: var(--space-12);">
+                <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-3);">Contacto</h1>
+                <p style="color: var(--color-gray-500); max-width: 480px; margin: 0 auto;">¿Tienes preguntas sobre el directorio? ¿Quieres registrar tu agencia o reportar un problema? Escríbenos.</p>
+            </div>
+
+            <div class="contact-grid" style="max-width: 900px; margin: 0 auto;">
+                <div>
+                    <div class="contact-info__item">
+                        <div class="contact-info__icon">
+                            <svg width="18" height="18" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="3" width="13" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 4.5L8 9L14.5 4.5" stroke="currentColor" stroke-width="1.5"/></svg>
+                        </div>
+                        <div>
+                            <p class="contact-info__label">Email</p>
+                            <p class="contact-info__value">hola@agenciasdebranding.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-info__item">
+                        <div class="contact-info__icon">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1.5" y="1.5" width="15" height="15" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="9" r="3.5" stroke="currentColor" stroke-width="1.5"/><circle cx="13" cy="5" r="1" fill="currentColor"/></svg>
+                        </div>
+                        <div>
+                            <p class="contact-info__label">Instagram</p>
+                            <p class="contact-info__value">@agenciasdebranding</p>
+                        </div>
+                    </div>
+                    <div class="contact-info__item">
+                        <div class="contact-info__icon">
+                            <svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M8 1C5.24 1 3 3.24 3 6C3 9.75 8 15 8 15S13 9.75 13 6C13 3.24 10.76 1 8 1ZM8 7.5C7.17 7.5 6.5 6.83 6.5 6S7.17 4.5 8 4.5S9.5 5.17 9.5 6S8.83 7.5 8 7.5Z" fill="currentColor"/></svg>
+                        </div>
+                        <div>
+                            <p class="contact-info__label">Ubicación</p>
+                            <p class="contact-info__value">Ciudad de México, México</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="contact-form" onsubmit="handleContactSubmit(event)">
+                    <div class="form-group">
+                        <label class="form-label">Nombre</label>
+                        <input type="text" name="name" class="form-input" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email" class="form-input" placeholder="tu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Asunto</label>
+                        <select name="subject" class="form-select">
+                            <option value="general">Consulta general</option>
+                            <option value="register">Registrar mi agencia</option>
+                            <option value="claim">Reclamar un perfil</option>
+                            <option value="report">Reportar un problema</option>
+                            <option value="advertising">Publicidad y paquetes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Mensaje</label>
+                        <textarea name="message" class="form-input" rows="5" placeholder="Escribe tu mensaje..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn--primary" style="width: 100%; padding: var(--space-4);">Enviar mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/supabase-config.js"></script>
+    <script src="js/components.js"></script>
+    <script>
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            Toast.success('Mensaje enviado. Te responderemos a la brevedad.');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — Blog | agenciasdebranding.com</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <a href="../index.html" class="admin-sidebar__logo">agenciasde<span>branding</span></a>
+            <div class="admin-sidebar__section">
+                <div class="admin-sidebar__label">General</div>
+                <a href="index.html" class="admin-sidebar__link">Dashboard</a>
+            </div>
+            <div class="admin-sidebar__section">
+                <div class="admin-sidebar__label">Contenido</div>
+                <a href="agencias.html" class="admin-sidebar__link">Agencias</a>
+                <a href="blog.html" class="admin-sidebar__link active">Blog</a>
+            </div>
+            <div class="admin-sidebar__section">
+                <div class="admin-sidebar__label">Gestión</div>
+                <a href="claims.html" class="admin-sidebar__link">Claims</a>
+                <a href="paquetes.html" class="admin-sidebar__link">Paquetes</a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1 class="admin-header__title">Blog</h1>
+                <a href="blog-form.html" class="btn btn--primary btn--sm">+ Nuevo artículo</a>
+            </div>
+
+            <div class="table-card">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Título</th>
+                            <th>Estado</th>
+                            <th>Fecha</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="posts-table-body">
+                        <tr><td colspan="4"><div class="skeleton" style="height: 200px;"></div></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        async function initBlogList() {
+            await requireAdmin();
+            const container = document.getElementById('posts-table-body');
+
+            try {
+                if (typeof window.supabaseClient !== 'undefined') {
+                    const { data } = await window.supabaseClient
+                        .from('blog_posts')
+                        .select('*, categories(name)')
+                        .order('created_at', { ascending: false });
+
+                    if (data && data.length > 0) {
+                        container.innerHTML = data.map(p => `
+                            <tr>
+                                <td><strong>${p.title}</strong><br><small class="text-muted">${p.slug}</small></td>
+                                <td><span class="badge ${p.status === 'published' ? 'badge--success' : 'badge--warning'}">${p.status === 'published' ? 'Publicado' : 'Borrador'}</span></td>
+                                <td class="text-muted">${p.published_at ? formatDate(p.published_at) : '—'}</td>
+                                <td class="admin-table__actions">
+                                    <a href="blog-form.html?id=${p.id}" class="btn btn--ghost btn--sm">Editar</a>
+                                    <button class="btn btn--ghost btn--sm" style="color: var(--color-error);" onclick="deletePost('${p.id}')">Eliminar</button>
+                                </td>
+                            </tr>
+                        `).join('');
+                        return;
+                    }
+                }
+            } catch (e) { /* fall through */ }
+
+            container.innerHTML = '<tr><td colspan="4" class="text-muted" style="padding: var(--space-8); text-align: center;">No hay artículos. <a href="blog-form.html" style="color: var(--color-accent);">Crea el primero</a>.</td></tr>';
+        }
+
+        async function deletePost(id) {
+            if (!confirm('¿Eliminar este artículo?')) return;
+            try {
+                await window.supabaseClient.from('blog_posts').delete().eq('id', id);
+                Toast.success('Artículo eliminado.');
+                initBlogList();
+            } catch (e) {
+                Toast.error('Error al eliminar.');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', initBlogList);
+    </script>
+</body>
+</html>

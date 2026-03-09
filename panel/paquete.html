@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paquetes de Promoción — Panel | agenciasdebranding.com</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="panel-layout">
+        <aside class="panel-sidebar">
+            <a href="../index.html" class="panel-sidebar__logo">agenciasde<span style="color: var(--color-accent);">branding</span></a>
+            <nav>
+                <a href="index.html" class="panel-sidebar__link">Mi agencia</a>
+                <a href="perfil.html" class="panel-sidebar__link">Editar perfil</a>
+                <a href="paquete.html" class="panel-sidebar__link active">Paquetes</a>
+            </nav>
+            <div style="margin-top: auto; padding-top: var(--space-6); border-top: var(--border);">
+                <a href="../index.html" class="panel-sidebar__link">Ver sitio</a>
+                <button class="panel-sidebar__link" onclick="logoutUser()" style="width:100%; text-align:left; cursor:pointer;">Cerrar sesión</button>
+            </div>
+        </aside>
+
+        <main class="panel-main">
+            <div class="admin-header">
+                <h1 class="admin-header__title">Paquetes de Promoción</h1>
+            </div>
+
+            <p style="color: var(--color-gray-600); margin-bottom: var(--space-8); max-width: 600px;">
+                Destaca tu agencia en el directorio con nuestros paquetes de promoción. Obtén mayor visibilidad y atrae más clientes potenciales.
+            </p>
+
+            <div class="grid grid--3" id="packages-display">
+                <div class="skeleton" style="height: 400px;"></div>
+                <div class="skeleton" style="height: 400px;"></div>
+                <div class="skeleton" style="height: 400px;"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/panel/paquete.js"></script>
+</body>
+</html>
